@@ -48,7 +48,8 @@ claude plugin validate --strict plugins/kauneonga
   copies of a skill.
 - `plugins/kauneonga/` is what the Claude directory scans. Put only Markdown, JSON, the
   logo PNG and the license there: no scripts, no AGENTS.md or CLAUDE.md, and no file that
-  names the logo. `tests/test_package.py` checks this.
+  names the logo except the `icon` field in `.claude-plugin/plugin.json`, which the
+  directory reads for the listing logo. `tests/test_package.py` checks this.
 - Skills are for clients of the answering service. They may name only tools the client
   connector actually serves, never tools meant for answering service staff. If you
   rename or remove a tool reference, update every skill that mentions it.
