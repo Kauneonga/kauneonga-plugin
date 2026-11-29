@@ -56,8 +56,8 @@ PUBLIC_FILES = [
 ]
 # The Claude directory accepts only these files in a plugin from an organization that
 # isn't Verified, and refuses a version where any file names an image it could run.
-# The one exception is the manifest's icon field, which the directory reads for the
-# listing logo.
+# The one exception is the value of the manifest's icon field, which the directory
+# reads for the listing logo. Every other part of the manifest is still checked.
 ICON_MANIFEST = ".claude-plugin/plugin.json"
 DIRECTORY_SUFFIXES = {".md", ".json", ".png"}
 DIRECTORY_NAMES = {"LICENSE"}
@@ -167,7 +167,9 @@ def check_directory_folder():
             text = path.read_text(encoding="utf-8")
             assert not text.startswith("#!"), rel
             if rel == ICON_MANIFEST:
-                continue
+                manifest = json.loads(text)
+                manifest.pop("icon", None)
+                text = json.dumps(manifest)
             for image in PLUGIN_DIR.rglob("*.png"):
                 assert image.name not in text, f"{rel} names {image.name}"
     assert not (ROOT / ".claude-plugin" / "plugin.json").exists(), "Claude manifest lives in the plugin folder"
