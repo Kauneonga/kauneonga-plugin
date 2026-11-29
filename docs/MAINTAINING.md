@@ -31,7 +31,9 @@ One package serves Claude, ChatGPT and other agents, using the client connector:
   `plugins/kauneonga/.mcp.json` and `mcp.json`.
 - The Claude directory scans only `plugins/kauneonga/`. From an organization that isn't
   Verified it accepts Markdown, JSON, images and the license there, and refuses a version
-  where a file names an image. Keep scripts, tests and AGENTS.md outside that folder.
+  where a file names an image. The one exception is the `icon` field in
+  `plugins/kauneonga/.claude-plugin/plugin.json`, which the directory reads for the
+  listing logo. Keep scripts, tests and AGENTS.md outside that folder.
 - Never commit keys, reviewer credentials or real client data.
 
 ## Checks
