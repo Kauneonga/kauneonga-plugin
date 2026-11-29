@@ -1,7 +1,8 @@
 {
   "name": "kauneonga",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Work with your answering service from Claude: check your messages, set up follow-up To Dos, and update who's on call and how they're reached, with your own client portal login.",
+  "icon": "./assets/logo.png",
   "author": {
     "name": "Kauneonga LLC",
     "url": "https://www.kauneonga.com"
