@@ -1,6 +1,6 @@
 # Kauneonga developer tools
 
-Use Node.js 22 or later. From this directory, run `npm ci`. The SDK returns the JSON from the Liberty customer API, including its pagination metadata when available.
+Use Node.js 22 or later. From this directory, run `npm ci`. The SDK returns the JSON from the Kauneonga customer API, including its pagination metadata when available.
 
 ## Try the sandbox
 
@@ -10,20 +10,20 @@ Run `node cli.js sandbox` to start an isolated API on your computer. Copy the pr
 KAUNEONGA_SANDBOX_URL=http://127.0.0.1:PORT node cli.js messages
 ```
 
-List messages, To Dos, or call recordings in the sandbox. Create sample messages and To Dos through the SDK. The sandbox implements basic field validation and page-based lists. Production filters, scheduling, delivery, and permissions require a Liberty account.
+List messages, To Dos, or call recordings in the sandbox. Create sample messages and To Dos through the SDK. The sandbox implements basic field validation and page-based lists. Production filters, scheduling, delivery, and permissions require a Kauneonga account.
 
 ```js
-import { LibertyClient } from './client.js';
+import { KauneongaClient } from './client.js';
 
-const liberty = new LibertyClient({ sandboxUrl: process.env.KAUNEONGA_SANDBOX_URL });
-await liberty.createMessage({ origin: 'CALL', account_number: 'DEMO', content: 'Sample callback' });
-const { data, meta } = await liberty.listMessages({ page: 1, page_size: 10 });
+const client = new KauneongaClient({ sandboxUrl: process.env.KAUNEONGA_SANDBOX_URL });
+await client.createMessage({ origin: 'CALL', account_number: 'DEMO', content: 'Sample callback' });
+const { data, meta } = await client.listMessages({ page: 1, page_size: 10 });
 console.log(data, meta);
 ```
 
 ## Connect to your account
 
-Create an Application Key in your Liberty user profile. Select only the scopes required for the task. Set `KAUNEONGA_SUBDOMAIN` to your tenant name and supply `KAUNEONGA_TOKEN` through your environment. Unset `KAUNEONGA_SANDBOX_URL` when using your account. Run `node cli.js messages`, `node cli.js to-dos`, or `node cli.js recordings`. For programmatic use, construct the client with `{ subdomain, token }`. Writes to your tenant use its ordinary delivery rules.
+Create an Application Key in your Kauneonga user profile. Select only the scopes required for the task. Set `KAUNEONGA_SUBDOMAIN` to your tenant name and supply `KAUNEONGA_TOKEN` through your environment. Unset `KAUNEONGA_SANDBOX_URL` when using your account. Run `node cli.js messages`, `node cli.js to-dos`, or `node cli.js recordings`. For programmatic use, construct the client with `{ subdomain, token }`. Writes to your tenant use its ordinary delivery rules.
 
 ## Documentation MCP server
 

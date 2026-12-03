@@ -10,8 +10,8 @@ export async function serveDocs() {
     instructions: 'Start with searchDocumentation. Pass a result URL to getPage to read the source.',
   });
   const tools = [
-    ['searchDocumentation', 'Search the Liberty Platform documentation', { query: z.string().trim().min(1).describe('Feature or setting to find.') }],
-    ['getPage', 'Read a Liberty Platform documentation page', { url: z.url().refine(value => {
+    ['searchDocumentation', 'Search the Kauneonga documentation', { query: z.string().trim().min(1).describe('Feature or setting to find.') }],
+    ['getPage', 'Read a Kauneonga documentation page', { url: z.url().refine(value => {
       const url = new URL(value);
       return !url.username && !url.password && url.origin === endpoint.origin && url.pathname.startsWith('/docs/');
     }, 'Choose a www.kauneonga.com/docs/ URL from searchDocumentation.').describe('Full documentation URL, optionally with a section anchor.') }],

@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Kauneonga/liberty",
-  "title": "Kauneonga Liberty",
-  "description": "Manage messages, To Dos and on-call schedules with your Liberty client portal login.",
+  "name": "io.github.Kauneonga/client-portal",
+  "title": "Kauneonga Client Portal",
+  "description": "Manage messages, To Dos and on-call schedules with your Kauneonga client portal login.",
   "version": "1.0.0",
   "websiteUrl": "https://www.kauneonga.com/",
   "repository": { "url": "https://github.com/Kauneonga/kauneonga-plugin", "source": "github" },

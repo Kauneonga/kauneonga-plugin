@@ -1,22 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LibertyClient } from '../client.js';
+import { KauneongaClient } from '../client.js';
 import { startSandbox } from '../sandbox.js';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { fileURLToPath } from 'node:url';
 
-test('production credentials stay on Liberty tenant hosts', () => {
+test('production credentials stay on Kauneonga tenant hosts', () => {
   for (const subdomain of ['evil.test', 'account/other', 'someone@host', undefined]) {
-    assert.throws(() => new LibertyClient({ token: 'fixture', subdomain }));
+    assert.throws(() => new KauneongaClient({ token: 'fixture', subdomain }));
   }
-  assert.throws(() => new LibertyClient({ token: 'fixture', sandboxUrl: 'http://127.0.0.1:4000' }));
+  assert.throws(() => new KauneongaClient({ token: 'fixture', sandboxUrl: 'http://127.0.0.1:4000' }));
 });
 
 test('sandbox isolates writes, supports keyed retries, paging and polling', async t => {
   const sandbox = await startSandbox();
   t.after(sandbox.close);
-  const api = new LibertyClient({ sandboxUrl: sandbox.url });
+  const api = new KauneongaClient({ sandboxUrl: sandbox.url });
   const attempts = await Promise.all(Array.from({ length: 4 }, () =>
     api.createMessage({ origin: 'CALL' }, { idempotencyKey: 'one' })));
   assert.equal(new Set(attempts.map(v => v.data.id)).size, 1);

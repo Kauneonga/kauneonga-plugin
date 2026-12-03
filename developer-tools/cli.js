@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { LibertyClient } from './client.js';
+import { KauneongaClient } from './client.js';
 
 const usage = 'kauneonga sandbox | mcp | messages | to-dos | recordings\nFor REST commands set KAUNEONGA_SUBDOMAIN and KAUNEONGA_TOKEN, or KAUNEONGA_SANDBOX_URL.';
 async function main() {
@@ -14,7 +14,7 @@ async function main() {
   }
   const commands = { messages: 'listMessages', 'to-dos': 'listToDos', recordings: 'listCallRecordings' };
   if (!Object.hasOwn(commands, command)) throw new Error(usage);
-  const client = new LibertyClient({ subdomain: process.env.KAUNEONGA_SUBDOMAIN,
+  const client = new KauneongaClient({ subdomain: process.env.KAUNEONGA_SUBDOMAIN,
     token: process.env.KAUNEONGA_TOKEN, sandboxUrl: process.env.KAUNEONGA_SANDBOX_URL });
   console.log(JSON.stringify(await client[commands[command]](), null, 2));
 }

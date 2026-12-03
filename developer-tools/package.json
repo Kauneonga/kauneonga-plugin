@@ -1,7 +1,7 @@
 {
   "name": "kauneonga-mcp",
   "version": "1.0.0",
-  "description": "Kauneonga Liberty REST API SDK, command line client, and documentation MCP server",
+  "description": "Kauneonga REST API SDK, command line client, and documentation MCP server",
   "license": "MIT",
   "type": "module",
   "homepage": "https://www.kauneonga.com/",

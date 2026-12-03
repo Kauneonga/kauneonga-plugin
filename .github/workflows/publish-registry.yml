@@ -1,4 +1,4 @@
-name: Publish Liberty to the MCP Registry
+name: Publish Kauneonga to the MCP Registry
 on: workflow_dispatch
 permissions: {}
 jobs:

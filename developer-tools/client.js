@@ -1,6 +1,6 @@
-// Only send account credentials to an HTTPS Liberty tenant. Local sample
+// Only send account credentials to an HTTPS Kauneonga tenant. Local sample
 // requests use a separate client with no authorization header.
-export class LibertyClient {
+export class KauneongaClient {
   #origin;
   #token;
 
@@ -14,7 +14,7 @@ export class LibertyClient {
       this.#origin = url.origin;
     } else {
       if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(subdomain ?? '') || !token) {
-        throw new Error('Provide your Liberty subdomain and an Application Key.');
+        throw new Error('Provide your Kauneonga subdomain and an Application Key.');
       }
       this.#origin = 'https://' + subdomain + '.kauneonga.com';
       this.#token = token;
@@ -34,7 +34,7 @@ export class LibertyClient {
     const response = await fetch(url, {
       method, headers, body: JSON.stringify(body), redirect: 'error',
     });
-    if (!response.ok) throw new Error('Liberty returned HTTP ' + response.status);
+    if (!response.ok) throw new Error('Kauneonga returned HTTP ' + response.status);
     return response.json();
   }
 
