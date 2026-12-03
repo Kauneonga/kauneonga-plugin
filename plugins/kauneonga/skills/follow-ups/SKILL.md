@@ -36,6 +36,16 @@ and emails only when the user needs them.
    - **for an email:** the address it's sent from, written out in full (for example
      office@northwind.example), and a subject line. Without a subject the email arrives
      with a generic one. Keep the user's wording, and write a link as a link.
+   - **for an AI call** (your AI receptionist places it, if your account has one): it
+     follows the receptionist's own instructions, so don't add instructions; put this
+     call's details, such as a name and the reason for the call, in its variables.
+     Choose voicemail detection: off, standard, or premium (which also gets past iPhone
+     call screening), and whether to hang up or leave a message when voicemail answers.
+     Off is the default, and then the receptionist starts talking even to voicemail.
+     AI calls and voicemail detection are charged per use to your answering service,
+     which decides whether to bill you for them: say so before saving one, and never
+     say it's free. If detection is refused as not enabled, it isn't on for your
+     account, and your answering service can turn it on.
 3. A text goes out from one of the account's own texting numbers. Ask which one if you
    don't know; never guess. If the save is refused because of that number, say so. An
    email goes out from an address on one of the account's email domains; if the save
