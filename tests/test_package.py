@@ -50,6 +50,10 @@ PUBLIC_FILES = [
     "README.md",
     "AGENTS.md",
     "plugin.json",
+    "server.json",
+    "developer-tools/package.json",
+    "developer-tools/README.md",
+    ".github/workflows/publish-registry.yml",
     f"{PLUGIN}/README.md",
     f"{PLUGIN}/.claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
@@ -136,9 +140,14 @@ def check_skills():
 
 
 def check_public_text():
-    for name in PUBLIC_FILES:
+    package = read_json("developer-tools/package.json")
+    published_files = [f"developer-tools/{name}" for name in package["files"]]
+    for name in [*PUBLIC_FILES, *published_files]:
         text = (ROOT / name).read_text(encoding="utf-8")
-        assert not names_something_internal(text), f"{name} names something internal"
+        public_words = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text)
+        assert not any(names_something_internal(value) for value in (text, public_words)), (
+            f"{name} names something internal"
+        )
     assert "/plugin install kauneonga --marketplace Kauneonga/kauneonga-plugin" in (
         ROOT / "README.md"
     ).read_text(encoding="utf-8")
