@@ -1,0 +1,19 @@
+{
+  "name": "kauneonga-mcp",
+  "version": "1.0.0",
+  "description": "Kauneonga Liberty REST API SDK, command line client, and documentation MCP server",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://www.kauneonga.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kauneonga/kauneonga-plugin.git",
+    "directory": "developer-tools"
+  },
+  "engines": { "node": ">=22" },
+  "exports": "./client.js",
+  "bin": { "kauneonga": "./cli.js" },
+  "files": ["client.js", "cli.js", "docs.js", "sandbox.js", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2", "zod": "^4.2.0" }
+}

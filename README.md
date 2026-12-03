@@ -4,6 +4,12 @@ For clients of answering services that run on Kauneonga. Connect a supported AI 
 account with your own client portal login, then ask about your messages, To Dos
 and who's on call, and make the changes your login allows.
 
+## Skills and developer tools
+
+Install individual client skills from the official repository with `npx skills add Kauneonga/kauneonga-plugin --skill message-triage` or `--skill coverage-check`. Service administrators can install the [administrator skills](https://github.com/Kauneonga/kauneonga-admin-plugin) separately.
+
+The [JavaScript SDK and command line client](developer-tools/README.md) include a local sample API and a documentation MCP server.
+
 ## What you can do
 
 - **Catch up on messages.** See what needs action first, add or delete a note,
