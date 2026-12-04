@@ -90,7 +90,7 @@ AI directory reviewers. Each tool is classified as:
 | `update_escalation_level` | Change an escalation level. | Sensitive write | Calendar Management access | Changes the order contacts are tried |
 | `clone_phone_escalation_level` | Copy one escalation level's shifts to another. | Sensitive write | Calendar Management access | Changes who receives urgent calls |
 | `delete_escalation_level_events` | Delete every shift on one escalation level. | Sensitive write | Calendar Management access | Permanent; that level has no coverage until shifts are added |
-| `delete_escalation_level` | Not available to client logins. The server refuses it and explains why. | Sensitive write | Calendar Management access | None (always refused) |
+| `delete_escalation_level` | Not offered to client logins, so it isn't in the tool list. Ask your answering service to remove a level. | Sensitive write | Calendar Management access | None (not offered) |
 | `search_resources` | Search the help articles your provider set up. | Read | Account member | None |
 | `read_resource_page` | Read one help article. | Read | Account member | None |
 
