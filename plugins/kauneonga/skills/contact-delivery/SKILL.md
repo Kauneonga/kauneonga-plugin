@@ -12,13 +12,16 @@ on. Say that when you propose a change.
 
 ## Before any change
 
-1. `list_calendar_contacts` for the line to find the person. If two people share a name,
-   ask which one.
+1. `list_calendar_contacts` for the line to find the person. If no person is named, or
+   more than one person could match, list them and ask which.
 2. `list_delivery_method_reference_data` for that person. It returns the valid method
    types, the fields each type needs, and the methods they already have. Check it so you
-   don't create a duplicate.
-3. Say the change in plain words ("Dr. Lee will get messages by text at (555) 123-4567
-   instead of a phone call") and wait for a yes.
+   don't create a duplicate. If they have more than one method of the kind being
+   changed, such as two text numbers, list them and ask which.
+3. Say the change in plain words in the chat: the person, the method, and the old and
+   new value ("Dr. Lee's text number changes from (555) 123-4567 to (555) 987-6543").
+   Wait for a yes. The app's approval prompt may show only the tool's name, so the chat is
+   where the details have to be.
 4. Make it, then read the person's methods again with `list_delivery_methods` and confirm.
 
 ## Common changes

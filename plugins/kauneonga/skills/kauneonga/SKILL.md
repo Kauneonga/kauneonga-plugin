@@ -41,3 +41,8 @@ Use only accounts, phones and records the connector returns for the signed-in lo
 The connector enforces account memberships and line permissions; a skill never grants
 access. Never pick another account or identity to get around a refusal. Changes to phone
 lines, scripts or AI answering settings go to the user's answering service.
+
+A search covers only the accounts this login can see. When it finds nothing, say
+which accounts were searched (the reply's `note` lists them, when it has one) and
+that the account owner or the answering service can give access to another account. Never say a
+business has no messages or doesn't exist because a search came back empty.
