@@ -9,21 +9,25 @@ This only reads. Fixes go through `oncall-changes` and `contact-delivery`, with 
 first.
 
 1. Find the line. If the account has several, ask which one. Establish the period's
-   start and end in the line's time zone.
+   start and end in the line's time zone, and pass them with `use_phone_timezone` set to
+   true.
 2. `list_escalation_levels` for the line.
 3. `list_calendar_events` for the period asked about (the next 7 days if they didn't
    say), once for each escalation level's id. Without the level id the calendar returns
    the first level only.
 4. For each person on a shift in that window, `list_delivery_methods`: they need at least
-   one way to be reached.
+   one way to be reached. Each shift also needs at least one of those methods picked for
+   it: a shift whose `delivery_method_instructions` is empty reaches no one.
 
 ## Report
 
-State the exact period checked, with times in the line's time zone. Lead with the gaps
-inside that period:
-- hours with nobody on the first level,
+State the exact period checked, with times in the line's time zone, and name the zone:
+the reply's `meta.time_zone`, or "the line's local time" when the reply doesn't name one.
+Lead with the gaps inside that period:
+- hours with nobody on the line's default level (`is_default` in
+  `list_escalation_levels`), where new messages go,
 - backup levels that are empty while the first level is covered,
-- people on shift with no way to reach them,
+- people on shift with no way to reach them, or shifts with no way picked,
 - coverage that ends before the checked period ends, leaving time uncovered within it,
 - overlaps that look unintended, such as two people on the same level at the same time
   when that isn't how the line normally runs.

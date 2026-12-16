@@ -13,13 +13,20 @@ configuration, explain the impact, obtain confirmation, and verify the result.
 ## Who's on call
 
 1. Find the line. If the account has several, ask which one.
-2. **Right now:** `list_phone_events_on_call` for the line shows who is covering now on
-   each escalation level.
+2. **Right now:** `list_phone_events_on_call` for the line shows the shifts marked on call
+   on each escalation level. Many shifts leave that mark off, so an empty list doesn't
+   mean no one is covering: `message_recipients` in the same reply says who the line's
+   messages reach right now.
 3. **Another time:** `list_escalation_levels` for the line, then `list_calendar_events`
-   with the line's phone and a start and end around the time asked about. Pass each
-   escalation level's id in turn: without it the calendar returns the first level only,
-   so backup coverage goes missing from the answer.
-4. Answer with names, levels and times in the line's time zone.
+   with the line's phone, a start and end around the time asked about in the line's local
+   time, and `use_phone_timezone` set to true. Pass each escalation level's id in turn:
+   without it the calendar returns the first level only, so backup coverage goes missing
+   from the answer.
+4. Answer with names, levels and times, and name the time zone: the reply's
+   `meta.time_zone`, or "the line's local time" when the reply doesn't name one. The
+   level marked `is_default` is where new messages go unless the agent taking the call
+   picks another level. A shift with no `delivery_method_instructions` reaches no one:
+   say so.
 
 ## Making a change
 
