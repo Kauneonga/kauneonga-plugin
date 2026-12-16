@@ -56,3 +56,11 @@ The offline checks also build the ChatGPT ZIP. Build it on its own with
   sign-in.
 - ChatGPT: a demo video, and the domain-check token served at
   `https://mcp.kauneonga.com/.well-known/openai-apps-challenge` (already served).
+
+## MCP Registry
+
+`server.json` is the connector's entry in the official MCP Registry
+(`io.github.Kauneonga/user-portal`). When the connector address, title or
+description changes, raise its `version`, merge to `main`, then run **Publish
+Kauneonga to the MCP Registry** from the Actions tab. It signs in with GitHub's
+own identity token, so it needs no secret.
