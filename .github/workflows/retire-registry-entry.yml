@@ -1,0 +1,43 @@
+name: Retire an old MCP Registry entry
+on:
+  workflow_dispatch:
+    inputs:
+      server_name:
+        description: Registry entry to retire (io.github.Kauneonga entries only)
+        required: true
+        default: io.github.Kauneonga/user-portal
+      version:
+        description: Version to retire
+        required: true
+        default: 1.0.0
+      message:
+        description: Note shown with the deprecated entry
+        required: true
+        default: Moved to com.kauneonga/user-portal
+permissions: {}
+jobs:
+  retire:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify the registry publisher and mark the entry deprecated
+        shell: bash
+        env:
+          SERVER_NAME: ${{ inputs.server_name }}
+          SERVER_VERSION: ${{ inputs.version }}
+          STATUS_MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          case "$SERVER_NAME" in
+            io.github.Kauneonga/*) ;;
+            *) echo "Only io.github.Kauneonga entries can be retired here; com.kauneonga entries use the domain key." >&2; exit 1 ;;
+          esac
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --silent --show-error --location -o "$archive" https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $archive" | sha256sum --check -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" status --status deprecated --message "$STATUS_MESSAGE" "$SERVER_NAME" "$SERVER_VERSION"

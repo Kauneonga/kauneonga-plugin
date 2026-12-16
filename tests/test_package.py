@@ -54,6 +54,7 @@ PUBLIC_FILES = [
     "developer-tools/package.json",
     "developer-tools/README.md",
     ".github/workflows/publish-registry.yml",
+    ".github/workflows/retire-registry-entry.yml",
     f"{PLUGIN}/README.md",
     f"{PLUGIN}/.claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",

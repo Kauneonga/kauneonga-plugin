@@ -60,7 +60,19 @@ The offline checks also build the ChatGPT ZIP. Build it on its own with
 ## MCP Registry
 
 `server.json` is the connector's entry in the official MCP Registry
-(`io.github.Kauneonga/user-portal`). When the connector address, title or
+(`com.kauneonga/user-portal`). When the connector address, title or
 description changes, raise its `version`, merge to `main`, then run **Publish
-Kauneonga to the MCP Registry** from the Actions tab. It signs in with GitHub's
-own identity token, so it needs no secret.
+Kauneonga to the MCP Registry** from the Actions tab.
+
+The workflow signs in with the kauneonga.com domain key: the `v=MCPv1` TXT
+record on kauneonga.com holds the public key, and the repository secret
+`MCP_REGISTRY_PRIVATE_KEY` holds the private key as hex. Never commit the key.
+If it is lost, generate a new pair, replace the TXT record, and update the
+secret.
+
+The entry was first published on December 16, 2026 as
+`io.github.Kauneonga/user-portal`, before the domain key was available. Retire
+it, or any other old `io.github.Kauneonga` entry, with **Retire an old MCP
+Registry entry** from the Actions tab. That workflow signs in with GitHub's own
+identity token, which is what published the old entry; a personal
+`mcp-publisher login github` gets a 403 for org entries.
