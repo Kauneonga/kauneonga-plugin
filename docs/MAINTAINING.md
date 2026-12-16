@@ -14,7 +14,7 @@ One package serves Claude, ChatGPT and other agents, using the client connector:
 | `plugin.json` | Portable Agent Plugins manifest, including the ChatGPT listing |
 | `mcp.json` | Portable connector configuration with the sign-in declaration |
 | `plugins/kauneonga/skills/` | One shared source of skills for every app |
-| `plugins/kauneonga/assets/logo.png` | ChatGPT listing logo: the 512 px icon the connector already serves |
+| `plugins/kauneonga/.claude-plugin/icon.png` | Claude directory icon and ChatGPT listing logo (the build ships it as `assets/logo.png`): the 512 px icon the connector already serves |
 | `scripts/build_chatgpt_package.py` | Builds the ChatGPT upload ZIP |
 | `docs/TEST-CASES.md` | Review test cases |
 | `tests/` | Offline structure and safety checks |

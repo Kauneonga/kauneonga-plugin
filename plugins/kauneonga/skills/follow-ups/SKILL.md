@@ -6,9 +6,13 @@ description: List, add and close follow-up To Dos, and work out why a follow-up 
 # Follow-ups: To Dos and callbacks
 
 A To Do is a follow-up your answering service sends for you: a text, an email, or a call
-the answering service places and handles with your instructions. It goes out once or on
-a schedule, and it reaches real people, so confirm every one before saving it. To Do
-times follow the account's time zone.
+that a person at your answering service places and handles with your instructions. It
+goes out once or on a schedule, and it reaches real people, so confirm every one before
+saving it. To Do times follow the account's time zone.
+
+Only these three kinds are set up here. This plugin never sets up a call placed by an
+AI receptionist: if the user asks for one, say it can't be set up here and that your
+answering service can help.
 
 ## What's open
 
@@ -24,9 +28,9 @@ and emails only when the user needs them.
 1. `list_to_dos` first, so you don't add a second copy of one that already exists.
 2. Collect what's missing:
    - **which line** it runs on: the account number `get_account` lists for that line;
-   - **how:** text, email or call;
+   - **how:** text, email or call (a person at your answering service places the call);
    - **to whom:** the number or email address;
-   - **what it says**, or for a call, the instructions for whoever places it;
+   - **what it says**, or for a call, the instructions for the person who places it;
    - **when:** right away, at set times today, or daily, weekly or monthly at set times.
      Weekly needs weekday names. Monthly needs a weekday with its place in the month
      ("second Tuesday", "last Friday") or dates (the 1st, or the last day of the month).
@@ -36,16 +40,6 @@ and emails only when the user needs them.
    - **for an email:** the address it's sent from, written out in full (for example
      office@northwind.example), and a subject line. Without a subject the email arrives
      with a generic one. Keep the user's wording, and write a link as a link.
-   - **for an AI call** (your AI receptionist places it, if your account has one): it
-     follows the receptionist's own instructions, so don't add instructions; put this
-     call's details, such as a name and the reason for the call, in its variables.
-     Choose voicemail detection: off, standard, or premium (which also gets past iPhone
-     call screening), and whether to hang up or leave a message when voicemail answers.
-     Off is the default, and then the receptionist starts talking even to voicemail.
-     AI calls and voicemail detection are charged per use to your answering service,
-     which decides whether to bill you for them: say so before saving one, and never
-     say it's free. If detection is refused as not enabled, it isn't on for your
-     account, and your answering service can turn it on.
 3. A text goes out from one of the account's own texting numbers. Ask which one if you
    don't know; never guess. If the save is refused because of that number, say so. An
    email goes out from an address on one of the account's email domains; if the save
@@ -62,10 +56,10 @@ and emails only when the user needs them.
    refused, don't pick a different day: say so, and suggest the answering service sets
    that schedule.
 
-**Several at once** (a list or spreadsheet, one To Do per row): read every row, show the
-whole list once (what, to whom, from, subject, schedule and first send) and get one yes
-for that list. Add them one at a time, then say which were added and which were refused,
-and why.
+**Several at once** (a list or spreadsheet, one To Do per row) is for texts and emails
+only; add calls one at a time. Read every row, show the whole list once (what, to whom,
+from, subject, schedule and first send) and get one yes for that list. Add them one at
+a time, then say which were added and which were refused, and why.
 
 Never use a To Do to test whether messages reach someone: it sends from the account's
 own number, not the way messages are delivered. Use a test message instead (see

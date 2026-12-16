@@ -2,9 +2,10 @@
 """Build the ChatGPT plugin ZIP from the shared package.
 
 The ZIP holds the portable manifest, its MCP config, the license, every skill
-and the listing assets. Skills and assets live in the Claude plugin folder
-(plugins/kauneonga/) and keep their skills/ and assets/ paths in the ZIP.
-Claude-only files (.claude-plugin/, .mcp.json) are left out.
+and the listing logo. Skills live in the Claude plugin folder (plugins/kauneonga/)
+and keep their skills/ paths in the ZIP. The logo is the Claude plugin's icon
+(.claude-plugin/icon.png) and goes into the ZIP as assets/logo.png, the path
+plugin.json names. Other Claude-only files (.claude-plugin/, .mcp.json) are left out.
 
 Usage: python3 scripts/build_chatgpt_package.py [output.zip]
 """
@@ -16,19 +17,20 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "dist" / "kauneonga-chatgpt.zip"
 TOP_LEVEL = ["plugin.json", "mcp.json", "LICENSE"]
 PLUGIN_DIR = ROOT / "plugins" / "kauneonga"
+# The Claude icon, shipped in the ZIP as the ChatGPT listing logo.
+ICON = ".claude-plugin/icon.png"
+LOGO = "assets/logo.png"
 
 
 def package_files():
     """(source path, name in the ZIP) pairs."""
     files = [(ROOT / name, name) for name in TOP_LEVEL]
-    for folder in ("skills", "assets"):
-        base = PLUGIN_DIR / folder
-        if base.is_dir():
-            files.extend(
-                (p, p.relative_to(PLUGIN_DIR).as_posix())
-                for p in sorted(base.rglob("*"))
-                if p.is_file()
-            )
+    files.extend(
+        (p, p.relative_to(PLUGIN_DIR).as_posix())
+        for p in sorted((PLUGIN_DIR / "skills").rglob("*"))
+        if p.is_file()
+    )
+    files.append((PLUGIN_DIR / ICON, LOGO))
     return files
 
 

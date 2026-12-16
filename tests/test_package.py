@@ -79,7 +79,7 @@ def check_manifests():
     pmcp = read_json("mcp.json")
 
     assert claude["name"] == portable["name"] == EXPECTED_NAME
-    assert claude["icon"] == "./assets/logo.png"
+    assert claude["icon"] == "./.claude-plugin/icon.png"
     check_logo(PLUGIN_DIR / claude["icon"])
     assert claude["version"] == portable["version"]
     listed = marketplace["plugins"]
@@ -111,7 +111,7 @@ def check_manifests():
     assert listing["capabilities"] == ["Read", "Write"]
     for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
         assert listing[key].startswith("https://"), key
-    check_logo(PLUGIN_DIR / listing["logo"])
+    assert listing["logo"] == "./assets/logo.png"  # in the ZIP; the build copies the icon there
 
 
 def openai_privacy(portable):
