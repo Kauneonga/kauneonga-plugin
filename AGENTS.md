@@ -26,7 +26,7 @@ one logo, a packaging script and offline checks.
 | `plugins/kauneonga/.claude-plugin/plugin.json` | Claude plugin manifest |
 | `plugins/kauneonga/.mcp.json` | Claude connector configuration |
 | `plugins/kauneonga/skills/<name>/SKILL.md` | Skills, one shared source for every agent |
-| `plugins/kauneonga/assets/logo.png` | Listing logo |
+| `plugins/kauneonga/.claude-plugin/icon.png` | Listing logo (Claude directory icon; the ChatGPT build ships it as `assets/logo.png`) |
 | `.claude-plugin/marketplace.json` | Claude marketplace entry for this repository, pointing at `plugins/kauneonga` |
 | `scripts/build_chatgpt_package.py` | Builds the ChatGPT upload ZIP into `dist/` |
 | `tests/test_package.py` | Offline structure and safety checks |
