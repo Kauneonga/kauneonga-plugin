@@ -1,0 +1,145 @@
+name: Release
+
+# On a version tag such as v1.3.9: runs the package checks, confirms the tag matches
+# the plugin version, builds the ChatGPT upload ZIP and attaches it to a draft GitHub
+# release, and checks server.json against the MCP Registry without publishing.
+#
+# Pull requests that change the package run the same checks and keep the ZIP as a
+# workflow artifact, so a reviewer can download exactly what would be uploaded.
+#
+# Nothing here submits to a directory or publishes to the registry. The registry
+# publish stays the manual "Publish Kauneonga to the MCP Registry"
+# workflow, which waits for approval on the mcp-registry environment, and the ZIP is
+# uploaded by hand in the ChatGPT developer portal.
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - ".claude-plugin/**"
+      - "plugins/**"
+      - "plugin.json"
+      - "mcp.json"
+      - "server.json"
+      - "LICENSE"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PUBLISHER_URL: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+  PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package checks
+        run: python3 tests/test_package.py
+      - name: Versions agree (and match the tag)
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" = "tag" ]; then
+            python3 scripts/check_release.py --tag "$REF_NAME"
+          else
+            python3 scripts/check_release.py
+          fi
+      - id: version
+        run: echo "version=$(python3 scripts/check_release.py --print plugin-version)" >> "$GITHUB_OUTPUT"
+
+  chatgpt-zip:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the ChatGPT upload ZIP
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          name="kauneonga-chatgpt-$VERSION.zip"
+          python3 scripts/build_chatgpt_package.py "dist/$name"
+          (cd dist && sha256sum "$name" > "$name.sha256")
+          {
+            echo "### ChatGPT upload ZIP"
+            echo "\`$name\`, sha256 \`$(cut -d' ' -f1 "dist/$name.sha256")\`."
+            echo "Upload it by hand with the **With MCP** flow in the ChatGPT developer portal."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-zip
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  registry-dry-run:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get the registry publisher (checksum verified)
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/mcp-publisher.tar.gz" "$PUBLISHER_URL"
+          echo "$PUBLISHER_SHA256  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate server.json (no sign-in, nothing published)
+        run: |
+          set -euo pipefail
+          echo "### MCP Registry dry run" >> "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
+          echo "server.json passes the registry's validation." >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare with what is published
+        run: python3 scripts/check_release.py --registry-status | tee -a "$GITHUB_STEP_SUMMARY"
+
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: [check, chatgpt-zip]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chatgpt-zip
+          path: dist
+      - name: Attach the ZIP to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --repo "$REPO" --clobber
+          else
+            gh release create "$TAG" dist/* --repo "$REPO" --verify-tag --draft \
+              --title "$VERSION" \
+              --notes "ChatGPT upload ZIP for $VERSION is attached. This draft is not published anywhere; upload the ZIP by hand in the ChatGPT developer portal."
+          fi
