@@ -30,8 +30,12 @@
         "composerIcon": "./assets/logo.png",
         "category": "Productivity",
         "capabilities": [
-          "Read",
-          "Write"
+          "Review messages",
+          "Check who is on call",
+          "Find coverage gaps",
+          "Schedule follow-ups",
+          "Update on-call shifts",
+          "Update how contacts are reached"
         ],
         "websiteURL": "https://www.kauneonga.com/",
         "supportURL": "https://www.kauneonga.com/",
@@ -41,7 +45,8 @@
           "Show me the messages I need to follow up on today.",
           "Who is on call for my line tonight?",
           "Which To Dos are still open on my account?"
-        ]
+        ],
+        "brandColor": "#1A8CC4"
       },
       "review": {
         "test_cases": {
@@ -96,6 +101,9 @@
         "commerce_description": "This plugin doesn't sell products or take payments."
       },
       "publication": {
+        "countries": [
+          "US"
+        ],
         "release_notes": "First release for ChatGPT. Review your messages, set up follow-up To Dos, see and change who's on call, and update how contacts are reached. Every change is confirmed with you first."
       }
     }

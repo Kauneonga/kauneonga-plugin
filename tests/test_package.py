@@ -99,7 +99,10 @@ def check_manifests():
         assert "headers" not in servers[EXPECTED_NAME], "Never put credentials in the manifest"
     assert cmcp["mcpServers"][EXPECTED_NAME]["type"] == "http"
     assert pmcp["mcpServers"][EXPECTED_NAME]["type"] == "streamable-http"
-    assert pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]["type"] == "oauth"
+    auth = pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]
+    assert auth["type"] == "oauth" and auth["client"] == {"mode": "dcr"}, auth
+    for key in ("authorizationUrl", "tokenUrl", "registrationUrl"):
+        assert auth[key].startswith("https://mcp.kauneonga.com/oauth/"), key
 
     openai = portable["extensions"]["com.openai"]
     assert openai["onboardingSkill"] == "./skills/setup/SKILL.md"
@@ -109,7 +112,9 @@ def check_manifests():
     assert len(listing["longDescription"]) <= 4000
     assert 1 <= len(listing["defaultPrompt"]) <= 3
     assert all(len(p) <= 128 for p in listing["defaultPrompt"])
-    assert listing["capabilities"] == ["Read", "Write"]
+    caps = listing["capabilities"]
+    assert caps and len(caps) <= 20 and all(len(c) <= 120 for c in caps)
+    assert openai["publication"]["countries"] == ["US"]
     for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
         assert listing[key].startswith("https://"), key
     assert listing["logo"] == "./assets/logo.png"  # in the ZIP; the build copies the icon there
