@@ -160,7 +160,19 @@ def check_chatgpt_package():
 
     with tempfile.TemporaryDirectory() as tmp:
         out = build_chatgpt_package.build(pathlib.Path(tmp) / "pkg.zip")
-        names = set(zipfile.ZipFile(out).namelist())
+        zf = zipfile.ZipFile(out)
+        names = set(zf.namelist())
+        for name in names:
+            if name.endswith("/SKILL.md"):
+                text = zf.read(name).decode("utf-8")
+                assert text.startswith("---\n"), name
+                scoped = "For general business operations only." in text
+                assert scoped == (name != "skills/setup/SKILL.md"), name
+        manifest = json.loads(zf.read("plugin.json"))
+    review = manifest["extensions"]["com.openai"]["review"]
+    assert len(review["test_cases"]["positive"]) >= 5 and len(review["test_cases"]["negative"]) >= 3
+    assert review["commerce"] is False
+    assert "does not support healthcare workflows" in manifest["extensions"]["com.openai"]["interface"]["longDescription"]
     assert {"plugin.json", "mcp.json", "LICENSE", "assets/logo.png"} <= names, names
     skills = {n.split("/")[1] for n in names if n.startswith("skills/")}
     assert skills == EXPECTED_SKILLS, skills

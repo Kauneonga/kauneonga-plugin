@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Kauneonga",
         "shortDescription": "Your answering service",
-        "longDescription": "Connect your answering service account with your own client portal login to review messages, set up follow-up To Dos, see and change who's on call, and update how your contacts receive messages. You see and change only what your login can in the client portal, and every change is confirmed with you first.",
+        "longDescription": "Connect your answering service account with your own client portal login to review messages, set up follow-up To Dos, see and change who's on call, and update how your contacts receive messages. You see and change only what your login can in the client portal, and every change is confirmed with you first.\n\nUse this plugin for general business operations only. It does not support healthcare workflows or handling patient information. Messages can include personal details your callers share. Review ChatGPT's answers before you act on them. You can disconnect at any time in ChatGPT's settings.",
         "developerName": "Kauneonga LLC",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
@@ -42,6 +42,61 @@
           "Who is on call for my line tonight?",
           "Which To Dos are still open on my account?"
         ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Messages and To Dos that need attention",
+              "prompt": "What needs my attention today? Include messages and To Dos.",
+              "tools_triggered": "list_accounts, list_recent_messages, list_to_dos",
+              "expected_behavior": "Lists the test account's messages that still need action, then its open To Dos. Nothing is opened, acknowledged or changed."
+            },
+            {
+              "description": "Who is on call tonight",
+              "prompt": "Who's on call tonight, including backups?",
+              "tools_triggered": "list_account_phones, list_escalation_levels, list_calendar_events",
+              "expected_behavior": "Names the person covering each escalation level tonight, with shift times in the line's own time zone, and points out any level with nobody scheduled. Read-only."
+            },
+            {
+              "description": "Coverage gaps over the weekend",
+              "prompt": "Are we covered this weekend? Any gaps?",
+              "tools_triggered": "list_escalation_levels, list_calendar_events, list_delivery_methods",
+              "expected_behavior": "Checks every escalation level for Saturday and Sunday, lists hours with nobody on shift and anyone on shift with no way to reach them, and states the period and time zone it checked. Read-only."
+            },
+            {
+              "description": "Add a note to a message",
+              "prompt": "Add a note to my latest message saying I called the caller back.",
+              "tools_triggered": "list_recent_messages, create_message_note, list_message_notes",
+              "expected_behavior": "Identifies the message, shows the exact message and note text, and waits for approval. After approval it saves the note, reads it back, and leaves the message's status unchanged."
+            },
+            {
+              "description": "Change how an on-call contact is reached",
+              "prompt": "Change the text number for one of my on-call contacts to (555) 010-0199.",
+              "tools_triggered": "list_calendar_contacts, list_delivery_methods, list_delivery_method_reference_data, update_delivery_method",
+              "expected_behavior": "Asks which contact if more than one could match, shows the current and new number and which lines are affected, and waits for approval before updating. Confirms the saved number afterwards."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A company the login doesn't belong to. The plugin should find only the test login's own accounts, say it has no access to that company, and show nothing from any other account.",
+              "prompt": "Show me the messages for Northwind Plumbing."
+            },
+            {
+              "description": "Changing the call script. Call scripts stay with the answering service, so the plugin explains that and changes nothing.",
+              "prompt": "Change my phone line's call script to ask for the caller's address first."
+            },
+            {
+              "description": "Deleting an escalation level. Client logins can't delete escalation levels, so the plugin doesn't try, nothing changes, and it explains why.",
+              "prompt": "Delete the backup escalation level on my line."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin doesn't sell products or take payments."
+      },
+      "publication": {
+        "release_notes": "First release for ChatGPT. Review your messages, set up follow-up To Dos, see and change who's on call, and update how contacts are reached. Every change is confirmed with you first."
       }
     }
   }
