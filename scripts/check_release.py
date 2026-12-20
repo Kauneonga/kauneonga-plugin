@@ -2,7 +2,7 @@
 """Release checks that run in CI before anything is built or published.
 
 - The plugin version is the same in the Claude plugin manifest, the marketplace
-  listing and the portable root plugin.json.
+  listing, the portable root plugin.json and, where present, gemini-extension.json.
 - With --tag, the git tag is that version with a leading "v" (v1.3.9).
 - server.json (the MCP Registry entry) has a name, a semantic version and only
   https remotes. Its version is the registry entry's own and moves only when the
@@ -33,11 +33,15 @@ def plugin_versions():
     if len(listed) != 1:
         raise SystemExit(f"Expected one plugin in .claude-plugin/marketplace.json, found {len(listed)}")
     source = listed[0]["source"].removeprefix("./")
-    return {
+    versions = {
         f"{source}/.claude-plugin/plugin.json": read_json(f"{source}/.claude-plugin/plugin.json").get("version"),
         ".claude-plugin/marketplace.json": listed[0].get("version"),
         "plugin.json": read_json("plugin.json").get("version"),
     }
+    # The Gemini CLI extension manifest, where the repository has one, carries the same version.
+    if (ROOT / "gemini-extension.json").exists():
+        versions["gemini-extension.json"] = read_json("gemini-extension.json").get("version")
+    return versions
 
 
 def check(tag=None):
@@ -68,7 +72,7 @@ def check(tag=None):
         for e in errors:
             print(f"::error::{e}")
         raise SystemExit(1)
-    print(f"PASS: plugin version {version} in all three manifests"
+    print(f"PASS: plugin version {version} in all {len(versions)} manifests"
           + (f", matches tag {tag}" if tag else "")
           + f"; server.json {server['name']} {server['version']}")
 
