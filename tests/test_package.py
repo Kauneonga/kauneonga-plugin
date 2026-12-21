@@ -99,7 +99,10 @@ def check_manifests():
         assert "headers" not in servers[EXPECTED_NAME], "Never put credentials in the manifest"
     assert cmcp["mcpServers"][EXPECTED_NAME]["type"] == "http"
     assert pmcp["mcpServers"][EXPECTED_NAME]["type"] == "streamable-http"
-    assert pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]["type"] == "oauth"
+    auth = pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]
+    assert auth["type"] == "oauth" and auth["client"] == {"mode": "dcr"}, auth
+    for key in ("authorizationUrl", "tokenUrl", "registrationUrl"):
+        assert auth[key].startswith("https://mcp.kauneonga.com/oauth/"), key
 
     openai = portable["extensions"]["com.openai"]
     assert openai["onboardingSkill"] == "./skills/setup/SKILL.md"
@@ -109,7 +112,9 @@ def check_manifests():
     assert len(listing["longDescription"]) <= 4000
     assert 1 <= len(listing["defaultPrompt"]) <= 3
     assert all(len(p) <= 128 for p in listing["defaultPrompt"])
-    assert listing["capabilities"] == ["Read", "Write"]
+    caps = listing["capabilities"]
+    assert caps and len(caps) <= 20 and all(len(c) <= 120 for c in caps)
+    assert openai["publication"]["countries"] == ["US"]
     for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
         assert listing[key].startswith("https://"), key
     assert listing["logo"] == "./assets/logo.png"  # in the ZIP; the build copies the icon there
@@ -160,7 +165,19 @@ def check_chatgpt_package():
 
     with tempfile.TemporaryDirectory() as tmp:
         out = build_chatgpt_package.build(pathlib.Path(tmp) / "pkg.zip")
-        names = set(zipfile.ZipFile(out).namelist())
+        zf = zipfile.ZipFile(out)
+        names = set(zf.namelist())
+        for name in names:
+            if name.endswith("/SKILL.md"):
+                text = zf.read(name).decode("utf-8")
+                assert text.startswith("---\n"), name
+                scoped = "For general business operations only." in text
+                assert scoped == (name != "skills/setup/SKILL.md"), name
+        manifest = json.loads(zf.read("plugin.json"))
+    review = manifest["extensions"]["com.openai"]["review"]
+    assert len(review["test_cases"]["positive"]) >= 5 and len(review["test_cases"]["negative"]) >= 3
+    assert review["commerce"] is False
+    assert "does not support healthcare workflows" in manifest["extensions"]["com.openai"]["interface"]["longDescription"]
     assert {"plugin.json", "mcp.json", "LICENSE", "assets/logo.png"} <= names, names
     skills = {n.split("/")[1] for n in names if n.startswith("skills/")}
     assert skills == EXPECTED_SKILLS, skills
