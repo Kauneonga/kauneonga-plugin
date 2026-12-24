@@ -82,3 +82,20 @@ it, or any other old `io.github.Kauneonga` entry, with **Retire an old MCP
 Registry entry** from the Actions tab. That workflow signs in with GitHub's own
 identity token, which is what published the old entry; a personal
 `mcp-publisher login github` gets a 403 for org entries.
+
+## Releasing
+
+1. Raise the version in all three manifests: `plugins/kauneonga/.claude-plugin/plugin.json`,
+   `.claude-plugin/marketplace.json` and `plugin.json`. **Validate client plugin package**
+   fails a pull request when they disagree (`scripts/check_release.py`). Raise
+   `server.json`'s own `version` only when the registry entry changes.
+2. Merge to `main`. The Claude directory picks up `main` on its own.
+3. Tag the merge commit `v<version>` (for example `v1.3.5`) and push the tag. The
+   **Release** workflow checks that the tag matches, builds the ChatGPT upload ZIP,
+   attaches it to a draft GitHub release, and checks `server.json` against the MCP
+   Registry without publishing. Pull requests that change the package run the same
+   workflow and keep the ZIP as a downloadable artifact.
+4. Upload the ZIP by hand in the ChatGPT developer portal (**With MCP**).
+5. If the release workflow says the `server.json` version isn't in the registry yet,
+   run **Publish Kauneonga to the MCP Registry**. It waits for a reviewer
+   on the `mcp-registry` environment before it signs in and publishes.
