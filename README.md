@@ -44,7 +44,7 @@ You can use your Client Portal account with supported AI assistants. **Claude ca
 
 | AI assistant | Setup | Availability |
 | --- | --- | --- |
-| **Claude** | Install the `kauneonga` plugin and sign in | Full plugin with guided skills and MCP tools |
+| **Claude** | [Add it from Claude's directory](https://claude.com/marketplace/plugins/kauneonga) and sign in | Full plugin with guided skills and MCP tools |
 | **ChatGPT** | Use an approved workspace MCP plugin (or ask a workspace admin to add it) | MCP tools; additional skills require separate distribution |
 | **Gemini Enterprise** | Ask your organization's Gemini Enterprise administrator to add the custom MCP server | MCP tools, after OAuth and tool compatibility are configured and tested |
 | **Personal Gemini** | Eligible users may connect a custom MCP app | MCP tools only; eligibility and data-handling restrictions apply |
@@ -58,17 +58,16 @@ Use **your own Client Portal login**. Each person can only see and change what t
 
 ### Claude: install the full plugin
 
-**Plan requirement:** Claude plugins are available on paid Claude plans (Pro, Max, Ultra, Team, or Enterprise). If you use Claude Free, you may not see the Plugins menu.
+The plugin is verified in Claude's directory, listed as **Kauneonga**, the platform your answering service runs on. It works on every Claude plan, in Claude on the web, the desktop app and Cowork.
 
-1. Open [Claude](https://claude.ai) and sign in to an account with plugin access.
-2. Open **Customize > Plugins**.
-3. Choose **Add > Add marketplace > Add from a repository** and paste:
+1. Open the [Kauneonga listing](https://claude.com/marketplace/plugins/kauneonga) and select **Add to Claude**.
+2. Sign in to Claude if it asks, then select **Add**.
+3. Start a chat and ask, **"What messages came in overnight that need action?"**
+4. When Claude asks to connect, enter your usual Client Portal web address if prompted, then sign in on the secure portal page. Complete two-factor authentication if applicable and approve access.
 
-   `Kauneonga/kauneonga-plugin`
+On a Claude Team or Enterprise plan, each person adds the plugin and signs in with their own Client Portal login. If you can't find it or add it, ask an owner of your Claude organization.
 
-4. Find the **kauneonga** plugin in the marketplace and click **Add**. If your organization's Claude admin has already distributed it, look under **Discover** instead.
-5. Start a chat and ask, **"What messages came in overnight that need action?"**
-6. When Claude asks to connect, enter your usual Client Portal web address if prompted, then sign in on the secure portal page. Complete two-factor authentication if applicable and approve access.
+**Without the directory:** open **Customize > Plugins** in Claude, choose **Add > Add marketplace > Add from a repository**, and paste `Kauneonga/kauneonga-plugin`. Then add the **kauneonga** plugin.
 
 If your organization wants to distribute this plugin to authorized users, its Claude owner can upload a reviewed plugin ZIP in **Organization settings > Plugins & skills**. **Public GitHub repositories cannot be directly synced to Claude organization marketplaces**; organization owners may alternatively maintain a private/internal marketplace copy for syncing.
 
@@ -138,7 +137,7 @@ Then follow Gemini CLI's authorization instructions. For **Codex, Cursor and oth
 
 ### Troubleshooting
 
-- **Plugin missing:** Your AI account may not support custom plugins or your organization's admin may need to enable it.
+- **Plugin missing:** In Claude, open the [Kauneonga listing](https://claude.com/marketplace/plugins/kauneonga). If you still can't add it, your organization's admin may need to allow it. Other AI accounts may not support custom plugins.
 - **Sign-in not working:** Make sure you enter the normal Client Portal address when asked. Use the secure authorization page, not a chat message, for passwords and two-factor codes.
 - **Can't access an account or action:** Your Client Portal permissions apply in every AI assistant.
 - **A skill isn't available in ChatGPT or Gemini:** Those apps may have the MCP tools without the guided skills included with the Claude package. That is expected unless the skills were installed separately.
