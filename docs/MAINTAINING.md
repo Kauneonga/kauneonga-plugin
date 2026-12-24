@@ -48,6 +48,12 @@ The offline checks also build the ChatGPT ZIP. Build it on its own with
 `python3 scripts/build_chatgpt_package.py` (written to `dist/`), and submit it with the
 **With MCP** flow.
 
+OpenAI lists patient information as restricted data. The build adds a general
+business scope to every workflow skill except setup, and the ChatGPT listing text
+says the plugin doesn't support healthcare workflows. The review test cases
+(five positive, three negative) live in `plugin.json` under
+`extensions."com.openai".review`, and the offline checks look for them.
+
 ## Before listing in a directory
 
 - Claude directory: submit the repository with the path `plugins/kauneonga`.
